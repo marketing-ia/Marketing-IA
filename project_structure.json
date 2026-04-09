@@ -1,0 +1,245 @@
+{
+  "project": {
+    "name": "Call Assistant",
+    "description": "Aplicación web para gestionar operaciones telefónicas con IA usando Retell AI",
+    "version": "1.0.0",
+    "language": "es",
+    "stack": {
+      "frontend": "React 19 + Tailwind CSS + Shadcn UI",
+      "backend": "FastAPI + Motor (MongoDB async)",
+      "database": "MongoDB",
+      "auth": "Emergent Google OAuth",
+      "voice_ai": "Retell AI SDK"
+    }
+  },
+  "structure": {
+    "root": "/app",
+    "files": {
+      "README.md": "Documentación del proyecto",
+      "auth_testing.md": "Guía de testing de autenticación",
+      "design_guidelines.json": "Guías de diseño UI/UX",
+      "backend_test.py": "Tests del backend"
+    },
+    "backend": {
+      "path": "/app/backend",
+      "files": {
+        ".env": {
+          "description": "Variables de entorno del backend",
+          "variables": ["MONGO_URL", "DB_NAME", "CORS_ORIGINS", "RETELL_API_KEY"]
+        },
+        "requirements.txt": "Dependencias Python",
+        "server.py": {
+          "description": "Servidor FastAPI principal",
+          "endpoints": {
+            "auth": {
+              "/api/auth/session": "POST - Intercambiar session_id por token",
+              "/api/auth/me": "GET - Obtener usuario actual",
+              "/api/auth/logout": "POST - Cerrar sesión"
+            },
+            "users": {
+              "/api/users": "GET - Listar usuarios (admin)",
+              "/api/users/{id}/role": "PUT - Cambiar rol (owner)",
+              "/api/users/{id}/status": "PUT - Activar/desactivar (admin)"
+            },
+            "contacts": {
+              "/api/contacts": "GET/POST - Listar/crear contactos",
+              "/api/contacts/{id}": "GET/PUT/DELETE - CRUD contacto",
+              "/api/contacts/import": "POST - Importar CSV"
+            },
+            "agents": {
+              "/api/agents": "GET/POST - Listar/crear agentes IA",
+              "/api/agents/{id}": "GET/PUT/DELETE - CRUD agente",
+              "/api/agents/voices/list": "GET - Listar voces disponibles"
+            },
+            "calls": {
+              "/api/calls": "GET/POST - Listar/crear llamadas",
+              "/api/calls/{id}": "GET - Obtener llamada",
+              "/api/calls/{id}/notes": "PUT - Actualizar notas",
+              "/api/calls/{id}/refresh": "GET - Refrescar estado desde Retell"
+            },
+            "dashboard": {
+              "/api/dashboard/stats": "GET - Estadísticas del dashboard"
+            },
+            "settings": {
+              "/api/settings": "GET/PUT - Configuración general",
+              "/api/settings/phone-numbers": "GET - Números de Retell"
+            },
+            "webhooks": {
+              "/api/webhooks/retell": "POST - Webhook de Retell AI"
+            }
+          },
+          "models": {
+            "User": ["user_id", "email", "name", "picture", "role", "status", "created_at"],
+            "UserSession": ["session_id", "user_id", "session_token", "expires_at", "created_at"],
+            "Contact": ["contact_id", "name", "phone", "email", "notes", "last_call_status", "last_call_date", "created_by", "created_at", "updated_at"],
+            "Call": ["call_id", "retell_call_id", "contact_id", "contact_name", "contact_phone", "agent_id", "agent_name", "direction", "status", "purpose", "duration_ms", "transcript", "summary", "sentiment", "recording_url", "notes", "created_by", "created_at", "ended_at"],
+            "AIAgent": ["agent_id", "retell_agent_id", "retell_llm_id", "name", "voice_id", "purpose", "description", "status", "created_by", "created_at", "updated_at"],
+            "Settings": ["settings_id", "retell_api_key", "default_from_number", "webhook_url", "updated_at", "updated_by"]
+          }
+        }
+      }
+    },
+    "frontend": {
+      "path": "/app/frontend",
+      "config_files": {
+        ".env": {
+          "description": "Variables de entorno del frontend",
+          "variables": ["REACT_APP_BACKEND_URL", "WDS_SOCKET_PORT", "ENABLE_HEALTH_CHECK"]
+        },
+        "package.json": "Dependencias y scripts npm/yarn",
+        "tailwind.config.js": "Configuración de Tailwind CSS",
+        "postcss.config.js": "Configuración de PostCSS",
+        "craco.config.js": "Configuración de CRACO",
+        "jsconfig.json": "Configuración de paths JS",
+        "components.json": "Configuración de Shadcn UI"
+      },
+      "src": {
+        "path": "/app/frontend/src",
+        "entry_files": {
+          "index.js": "Punto de entrada de React",
+          "index.css": "Estilos globales + Tailwind + CSS variables",
+          "App.js": "Componente principal con rutas",
+          "App.css": "Estilos específicos de la app"
+        },
+        "contexts": {
+          "AuthContext.js": {
+            "description": "Contexto de autenticación",
+            "exports": ["AuthProvider", "useAuth"],
+            "features": ["login", "logout", "exchangeSession", "checkAuth", "user state", "role helpers"]
+          }
+        },
+        "pages": {
+          "LandingPage.js": {
+            "route": "/",
+            "description": "Página de inicio pública",
+            "features": ["Hero section", "Features grid", "Benefits", "CTA", "Login button", "Configurar Retell AI button"]
+          },
+          "AuthCallback.js": {
+            "route": "/#session_id=...",
+            "description": "Callback de OAuth",
+            "features": ["Procesa session_id", "Intercambia por token", "Redirige a dashboard"]
+          },
+          "Dashboard.js": {
+            "route": "/dashboard",
+            "description": "Dashboard principal",
+            "features": ["Stats cards", "Filtro por agente", "Gráfico de llamadas por día", "Tabla de llamadas recientes"]
+          },
+          "Contacts.js": {
+            "route": "/contacts",
+            "description": "Gestión de contactos",
+            "features": ["Tabla de contactos", "Búsqueda", "CRUD dialog", "Importación CSV"]
+          },
+          "Calls.js": {
+            "route": "/calls",
+            "description": "Historial y lanzamiento de llamadas",
+            "features": ["Tabla de llamadas", "Filtros", "Flujo de 3 pasos para lanzar llamada", "Detalles con transcripción y grabación"]
+          },
+          "Agents.js": {
+            "route": "/agents",
+            "role_required": "admin",
+            "description": "Gestión de agentes IA",
+            "features": ["Grid de agentes", "CRUD dialog", "Selección de voz y propósito"]
+          },
+          "Users.js": {
+            "route": "/users",
+            "role_required": "admin",
+            "description": "Gestión de usuarios",
+            "features": ["Tabla de usuarios", "Cambio de roles", "Activar/desactivar usuarios"]
+          },
+          "Settings.js": {
+            "route": "/settings",
+            "role_required": "owner",
+            "description": "Configuración de Retell AI",
+            "features": ["API Key input", "Selección de número de teléfono", "Webhook URL"]
+          }
+        },
+        "components": {
+          "layout": {
+            "AppLayout.js": {
+              "description": "Layout principal con sidebar y header",
+              "features": ["Sidebar colapsable", "Navegación", "User dropdown", "Responsive"]
+            }
+          },
+          "ui": {
+            "description": "Componentes Shadcn UI",
+            "components": [
+              "accordion", "alert", "alert-dialog", "avatar", "badge", "button",
+              "calendar", "card", "checkbox", "dialog", "dropdown-menu", "form",
+              "input", "label", "popover", "progress", "select", "separator",
+              "skeleton", "sonner", "switch", "table", "tabs", "textarea",
+              "toast", "toaster", "tooltip"
+            ]
+          }
+        },
+        "hooks": {
+          "use-toast.js": "Hook para notificaciones toast"
+        },
+        "lib": {
+          "utils.js": "Utilidades (cn function para clases)"
+        }
+      }
+    },
+    "memory": {
+      "path": "/app/memory",
+      "files": {
+        "PRD.md": "Product Requirements Document",
+        "test_credentials.md": "Credenciales de prueba"
+      }
+    }
+  },
+  "roles": {
+    "owner": {
+      "description": "Propietario - Control total",
+      "permissions": ["all", "settings", "change_roles"]
+    },
+    "admin": {
+      "description": "Administrador",
+      "permissions": ["agents", "users", "calls", "contacts"]
+    },
+    "staff": {
+      "description": "Personal operativo",
+      "permissions": ["calls", "contacts"]
+    }
+  },
+  "authentication": {
+    "provider": "Emergent Google OAuth",
+    "flow": [
+      "1. Usuario hace clic en 'Iniciar Sesión'",
+      "2. Redirige a auth.emergentagent.com",
+      "3. Google OAuth",
+      "4. Callback con session_id en URL fragment",
+      "5. Frontend intercambia session_id por session_token",
+      "6. Backend crea/actualiza usuario y sesión",
+      "7. Cookie httpOnly con session_token"
+    ],
+    "first_user_is_owner": true
+  },
+  "integrations": {
+    "retell_ai": {
+      "sdk": "retell-sdk",
+      "features": [
+        "Crear/gestionar agentes de voz",
+        "Iniciar llamadas telefónicas",
+        "Recibir webhooks de eventos",
+        "Obtener transcripciones y análisis",
+        "Listar voces disponibles"
+      ],
+      "configuration": {
+        "api_key": "Configurar en /settings",
+        "phone_number": "Configurar en /settings",
+        "webhook_url": "/api/webhooks/retell"
+      }
+    }
+  },
+  "database": {
+    "type": "MongoDB",
+    "collections": [
+      "users",
+      "user_sessions", 
+      "contacts",
+      "calls",
+      "ai_agents",
+      "settings"
+    ]
+  }
+}
