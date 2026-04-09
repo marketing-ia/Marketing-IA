@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-04-09T21:15:41.986369",
+  "total_tests": 17,
+  "passed_tests": 2,
+  "success_rate": 11.76470588235294,
+  "results": [
+    {
+      "test": "Root endpoint",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Health check",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Get current user",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List contacts",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "Create contact",
+      "success": false,
+      "details": "Status: 401, Expected: 201, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "Search contacts",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List agents",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List voices",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "Create agent",
+      "success": false,
+      "details": "Status: 401, Expected: 201, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List calls",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List calls with status filter",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List calls with limit",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "Get dashboard stats",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "Get dashboard stats with date filter",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List users",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "Get settings",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    },
+    {
+      "test": "List phone numbers",
+      "success": false,
+      "details": "Status: 401, Expected: 200, Response: {'detail': 'No autenticado'}"
+    }
+  ]
+}
