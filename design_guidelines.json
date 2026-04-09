@@ -1,0 +1,121 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "rationale": "For an internal AI calling dashboard, we need maximum clarity, authority, and data legibility. A high-contrast light theme with 'Control Room' grid structure prioritizes fast decision-making and operational efficiency. The UI avoids unnecessary decoration in favor of function-driven design.",
+  "colors": {
+    "background": {
+      "default": "#FFFFFF",
+      "muted": "#F8FAFC",
+      "subtle": "#F1F5F9"
+    },
+    "foreground": {
+      "default": "#020617",
+      "muted": "#475569",
+      "subtle": "#94A3B8"
+    },
+    "primary": {
+      "default": "#2563EB",
+      "hover": "#1D4ED8",
+      "foreground": "#FFFFFF"
+    },
+    "secondary": {
+      "default": "#F1F5F9",
+      "hover": "#E2E8F0",
+      "foreground": "#0F172A"
+    },
+    "accent": {
+      "default": "#F8FAFC",
+      "foreground": "#0F172A"
+    },
+    "border": "#E2E8F0",
+    "ring": "#2563EB",
+    "status": {
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "error": "#DC2626",
+      "info": "#0284C7"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "h1": "text-4xl md:text-5xl font-semibold tracking-tight leading-none",
+      "h2": "text-2xl md:text-3xl font-semibold tracking-tight",
+      "h3": "text-xl font-medium tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-sm md:text-base leading-relaxed",
+      "small": "text-sm text-slate-500",
+      "label": "text-xs font-bold uppercase tracking-[0.2em] text-slate-500"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "container": "px-6 md:px-12 lg:px-24",
+      "section_gap": "gap-12 md:gap-24",
+      "element_gap": "gap-4 md:gap-6",
+      "card_padding": "p-6 md:p-8"
+    },
+    "grid_modes": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6",
+      "forms": "grid grid-cols-1 md:grid-cols-2 gap-6"
+    }
+  },
+  "components": {
+    "surface": {
+      "cards": "bg-white border border-slate-200 rounded-md shadow-sm transition-shadow hover:shadow-md",
+      "glass": "backdrop-blur-xl bg-white/70 border-b border-white/20 shadow-sm",
+      "sidebar": "bg-slate-50 border-r border-slate-200"
+    },
+    "buttons": {
+      "primary": "bg-blue-600 text-white rounded-md px-6 py-2.5 font-medium hover:bg-blue-700 focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 transition-all",
+      "secondary": "bg-slate-100 text-slate-900 rounded-md px-6 py-2.5 font-medium hover:bg-slate-200 focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 transition-all",
+      "outline": "bg-transparent border border-slate-200 text-slate-900 rounded-md px-6 py-2.5 font-medium hover:bg-slate-50 focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 transition-all"
+    },
+    "forms": {
+      "input": "w-full border border-slate-300 rounded-md px-4 py-2 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all",
+      "label": "block text-sm font-medium text-slate-700 mb-1.5"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-out",
+    "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out",
+    "stagger": "delay-100"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "stroke_width": 1.5,
+    "size": {
+      "small": 16,
+      "default": 20,
+      "large": 24
+    }
+  },
+  "media": {
+    "logos": {
+      "company": "https://images.unsplash.com/photo-1749104953185-d171e149ccb5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxjb21wYW55JTIwbG9nbyUyMG1pbmltYWx8ZW58MHx8fHwxNzc1NzY4NTU4fDA&ixlib=rb-4.1.0&q=85"
+    },
+    "avatars": {
+      "admin": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzU3Njg1NTh8MA&ixlib=rb-4.1.0&q=85",
+      "staff": "https://images.pexels.com/photos/13331367/pexels-photo-13331367.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "user_fallback": "https://images.unsplash.com/photo-1762522927402-f390672558d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzU3Njg1NTh8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "backgrounds": {
+      "abstract_pattern": "https://images.unsplash.com/photo-1757101608973-48dd82b6ee7c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1vZGVybiUyMGFyY2hpdGVjdHVyYWwlMjBwYXR0ZXJufGVufDB8fHx8MTc3NTc2ODU1OHww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Design Language: Implement a clean, high-contrast B2B dashboard. The UI is in Spanish ('Call Assistant', 'Contactos', 'Llamadas').",
+    "Layout: Use a F-Pattern layout. A fixed collapsible sidebar on the left and a top header with the user's avatar.",
+    "Data Grids: Use dense, functional tables for contacts and call history (Shadcn Table component). Limit row height to ensure scanability.",
+    "Dashboard Setup: Create operational 'Control Room' grid widgets for metrics. e.g. a 'Llamadas Salientes' stat widget.",
+    "Cards: Use standard Shadcn UI Cards but enforce sharp max 8px (rounded-md) corners. Remove all default dropshadows, rely on `border-slate-200` for structure.",
+    "Typography Check: Ensure headings use Outfit and body uses Manrope. Avoid centering text in data tables. Overlines (e.g. status tags) must be uppercase + tracking-[0.2em] + text-xs.",
+    "Components Strategy: Use Recharts for any metric graphs on the Dashboard, rendering data via Shadcn chart wrappers. Use Shadcn's Dialog for the 'Lanzar Llamada' (Launch Call) flow.",
+    "Accessibility: Incorporate 'data-testid' on all actionable items. Focus states on inputs and buttons must use high-contrast blue rings.",
+    "Avatar & Images: Utilize the provided avatar and logo images. Do not use random placeholders."
+  ]
+}
