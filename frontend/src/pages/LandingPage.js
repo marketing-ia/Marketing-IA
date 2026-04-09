@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/button';
-import { Phone, Bot, Users, BarChart3, ArrowRight, CheckCircle } from 'lucide-react';
+import { Phone, Bot, Users, BarChart3, ArrowRight, CheckCircle, Settings } from 'lucide-react';
 
 const LandingPage = () => {
   const { login, user, loading } = useAuth();
@@ -70,13 +70,24 @@ const LandingPage = () => {
                 Call Assistant
               </span>
             </div>
-            <Button 
-              onClick={login}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
-              data-testid="login-btn"
-            >
-              Iniciar Sesion
-            </Button>
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="outline"
+                onClick={() => window.open('https://app.retellai.com', '_blank')}
+                className="hidden sm:flex"
+                data-testid="config-retell-btn"
+              >
+                <Settings className="w-4 h-4 mr-2" />
+                Configurar Retell AI
+              </Button>
+              <Button 
+                onClick={login}
+                className="bg-blue-600 hover:bg-blue-700 text-white"
+                data-testid="login-btn"
+              >
+                Iniciar Sesion
+              </Button>
+            </div>
           </div>
         </div>
       </header>
